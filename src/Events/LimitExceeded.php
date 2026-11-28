@@ -12,7 +12,8 @@ class LimitExceeded
 
     public function __construct(
         public string $connection,
-        public string $queue
+        public string $queue,
+        public ?int $availableIn = null,
     )
     {
     }

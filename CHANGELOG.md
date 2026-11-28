@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.2.0
+
+### Added
+* Laravel 13 compatibility, verified with PHP 8.6. The minimum PHP version remains 8.3.
+* Integration tests for shared rate limits, queue workers, and the throttle commands. Run them with `composer test`.
+
+### Fixed
+* Report the connection, queue, and retry delay in the `LimitExceeded` event.
+* Apply Laravel worker scope resets for peak memory and optional sticky database connections.
+* Declare nullable parameters explicitly for compatibility with newer PHP versions.
+
 ## v1.1.0
 
 * **Added Laravel 12 Support**

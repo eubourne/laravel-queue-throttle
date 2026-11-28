@@ -72,9 +72,9 @@ class RateLimitedWorker extends Worker
 
                     return $job;
                 },
-                onLimitReached: function (int $availableIn, string $queue) {
+                onLimitReached: function (int $availableIn, string $queue) use ($connection) {
                     $this->debug('    Rate limit is reached for queue [' . $queue . ']. Next job will be started in ' . $availableIn . ' seconds');
-                    $this->events->dispatch(new LimitExceeded($queue, $availableIn));
+                    $this->events->dispatch(new LimitExceeded($connection->getConnectionName(), $queue, $availableIn));
                 }
             );
         } else {

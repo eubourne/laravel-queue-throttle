@@ -32,7 +32,7 @@ trait SupportsFormatting
      * @param bool $bold
      * @return string
      */
-    public function format(string $text, string $color = null, string $background = null, bool $bold = false): string
+    public function format(string $text, ?string $color = null, ?string $background = null, bool $bold = false): string
     {
         if ($text && ($color || $background || $bold)) {
             $params = collect([

@@ -26,7 +26,7 @@ class TestQueueJob implements ShouldQueue
      * @param string|null $queue
      * @return void
      */
-    public static function reset(string $queue = null): void
+    public static function reset(?string $queue = null): void
     {
         if (is_null($queue)) {
             File::delete(File::glob(storage_path(static::FILEPATH)));

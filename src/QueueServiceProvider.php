@@ -3,6 +3,7 @@
 namespace EuBourne\LaravelQueueThrottle;
 
 use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Queue\Worker;
 use Illuminate\Support\Facades\Facade;
 
 class QueueServiceProvider extends \Illuminate\Queue\QueueServiceProvider
@@ -76,12 +77,18 @@ class QueueServiceProvider extends \Illuminate\Queue\QueueServiceProvider
                     foreach ($app['db']->getConnections() as $connection) {
                         $connection->resetTotalQueryDuration();
                         $connection->allowQueryDurationHandlersToRunAgain();
+
+                        if (property_exists(Worker::class, 'flushStickyConnections') && Worker::$flushStickyConnections) {
+                            $connection->forgetRecordModificationState();
+                        }
                     }
                 }
 
                 $app->forgetScopedInstances();
 
                 Facade::clearResolvedInstances();
+
+                memory_reset_peak_usage();
             };
 
             return new RateLimitedWorker(
